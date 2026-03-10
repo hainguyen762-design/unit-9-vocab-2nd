@@ -3,293 +3,258 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn tập Tiếng Anh 9 - Unit 9: World Englishes</title>
+    <title>Chị Hải Quiz - Unit 9 English 9</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #ff7eb9;
-            --secondary: #7afcff;
-            --accent: #ffcc33;
-            --success: #4caf50;
-            --danger: #f44336;
-            --bg: #fff9fe;
+            --primary-color: #ff85a2;
+            --secondary-color: #7bdff2;
+            --accent-color: #fce38a;
+            --success-color: #b8e064;
+            --text-color: #4a4a4a;
+            --bg-color: #fef1f1;
         }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background-color: var(--bg);
-            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            margin: 0;
         }
 
-        #quiz-card {
+        #quiz-container {
             background: white;
             width: 95%;
             max-width: 650px;
-            padding: 25px;
+            padding: 30px;
             border-radius: 30px;
-            box-shadow: 0 15px 35px rgba(255, 126, 185, 0.2);
-            border: 4px solid var(--primary);
-            position: relative;
+            box-shadow: 0 15px 35px rgba(255, 133, 162, 0.2);
+            text-align: center;
+            border: 4px solid var(--primary-color);
         }
 
-        .header { text-align: center; color: #d63384; }
+        h1 { color: var(--primary-color); margin-bottom: 10px; }
+        .score-board { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 15px; }
 
-        #timer-container {
-            width: 100%;
-            height: 15px;
-            background: #ffe0f0;
-            border-radius: 10px;
-            margin: 20px 0;
-            overflow: hidden;
+        #time-bar-container {
+            width: 100%; height: 12px; background: #eee; border-radius: 10px; margin-bottom: 25px; overflow: hidden;
         }
-
-        #timer-bar {
-            height: 100%;
-            width: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
+        #time-bar {
+            height: 100%; width: 100%; background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
             transition: width 0.1s linear;
         }
 
-        #question-text {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #444;
-            margin-bottom: 25px;
-            line-height: 1.6;
-        }
+        #question-text { font-size: 1.25rem; font-weight: 600; margin-bottom: 25px; min-height: 60px; }
 
-        .options-list {
+        /* GIAO DIỆN 2 CỘT, 2 HÀNG */
+        .options-container {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
+            grid-template-columns: 1fr 1fr; /* 2 cột */
+            gap: 15px;
         }
 
         .option-btn {
-            padding: 15px 20px;
-            border: 2px solid #ffd1e8;
-            border-radius: 15px;
-            background: #fff;
-            cursor: pointer;
-            font-size: 1.05rem;
-            transition: 0.3s;
-            text-align: left;
+            background: #fff; border: 2px solid #ddd; padding: 15px; border-radius: 15px;
+            font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+            font-family: 'Quicksand', sans-serif;
         }
+        .option-btn:hover:not(:disabled) { border-color: var(--secondary-color); background-color: #f0fbfe; }
+        .option-btn.correct { background-color: #d4edda; border-color: #28a745; color: #155724; }
+        .option-btn.wrong { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
 
-        .option-btn:hover:not(:disabled) {
-            background: #fff0f7;
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .correct { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724; }
-        .wrong { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
-
-        #feedback-area { margin-top: 20px; text-align: center; min-height: 100px; }
-        .praise-text { font-size: 1.2rem; font-weight: bold; margin: 10px 0; }
+        #feedback-area { margin-top: 20px; min-height: 120px; }
+        .hai-message { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
         
         #explain-btn {
-            background: #28a745;
-            color: white;
-            border: none;
-            padding: 8px 18px;
-            border-radius: 20px;
-            cursor: pointer;
-            display: none;
-            margin: 10px auto;
+            background-color: var(--success-color); color: #fff; border: none;
+            padding: 10px 20px; border-radius: 10px; font-weight: 700; cursor: pointer;
+            display: none; margin: 0 auto;
         }
 
         #explanation-box {
-            background: #f0fff4;
-            border-left: 5px solid #28a745;
-            padding: 15px;
-            text-align: left;
-            display: none;
-            margin-top: 10px;
-            border-radius: 5px;
+            display: none; background: #f9fff0; border: 2px dashed var(--success-color);
+            padding: 15px; border-radius: 15px; margin-top: 15px; text-align: left;
         }
 
+        /* NÚT TIẾP THEO CĂN GIỮA */
         #next-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-weight: bold;
-            cursor: pointer;
-            display: none;
-            margin-top: 20px;
+            display: none; margin: 20px auto 0 auto; /* Căn giữa */
+            background-color: var(--primary-color); color: white; border: none;
+            padding: 12px 40px; border-radius: 15px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+        }
+
+        @media (max-width: 500px) {
+            .options-container { grid-template-columns: 1fr; } /* Mobile về 1 cột cho dễ bấm */
         }
     </style>
 </head>
 <body>
 
-<div id="quiz-card">
-    <div class="header">
-        <h2>🌸 Unit 9: World Englishes 🌸</h2>
-        <p>Câu số: <span id="q-count">1</span> | Chuỗi đúng: <span id="streak-count">0</span></p>
+<div id="quiz-container">
+    <div class="score-board">
+        <span>✅ Đúng: <span id="correct-score">0</span></span>
+        <span>🔥 Chuỗi: <span id="streak">0</span></span>
     </div>
-
-    <div id="timer-container"><div id="timer-bar"></div></div>
-
-    <div id="question-text">Đang chuẩn bị câu hỏi...</div>
-
-    <div class="options-list" id="options"></div>
-
+    <h1>🌸 Chị Hải Quiz 🌸</h1>
+    <div id="time-bar-container"><div id="time-bar"></div></div>
+    <div id="question-text">Đang tải câu hỏi...</div>
+    <div class="options-container" id="options"></div>
     <div id="feedback-area">
-        <div id="praise-msg"></div>
-        <button id="explain-btn" onclick="showExplanation()">Giải thích</button>
+        <div id="hai-msg" class="hai-message"></div>
+        <button id="explain-btn">🌿 Giải thích</button>
         <div id="explanation-box"></div>
-        <button id="next-btn" onclick="nextQuestion()">Tiếp tục thôi! ➜</button>
+        <button id="next-btn">Tiếp tục nào ➜</button>
     </div>
 </div>
 
 <script>
-    // Dữ liệu từ vựng đã được chia động từ chính xác theo ngữ cảnh 
-    const vocab = [
-        { q: "He's got a strong southern ____.", ans: "accent", note: "accent (n): giọng điệu ", trans: "Anh ấy nói đặc giọng miền Nam." },
-        { q: "Some cities such as Fribourg are ____.", ans: "bilingual", note: "bilingual (adj): song ngữ ", trans: "Một số thành phố sử dụng hai thứ tiếng." },
-        { q: "Malay language is a language that has many ____.", ans: "borrowed words", note: "borrowed word (n): từ mượn. Ở đây dùng số nhiều vì có 'many' ", trans: "Tiếng Mã Lai có nhiều từ mượn." },
-        { q: "The team ____ of four Europeans and two Americans.", ans: "consists", note: "consist (v): bao gồm. Chủ ngữ số ít nên thêm 's' ", trans: "Đội tuyển gồm 4 người Châu Âu và 2 người Mỹ." },
-        { q: "The thieves replaced the original painting with a ____.", ans: "copy", note: "copy (n): bản sao ", trans: "Kẻ trộm đã thay bức tranh gốc bằng một bản sao." },
-        { q: "The poem is written in the northern ____.", ans: "dialect", note: "dialect (n): phương ngữ ", trans: "Bài thơ được viết bằng phương ngữ miền Bắc." },
-        { q: "There have been decades of U.S. military ____ in the region.", ans: "dominance", note: "dominance (n): sự thống trị, chiếm ưu thế [cite: 3, 5]", trans: "Quân đội Hoa Kỳ đã thống trị khu vực này nhiều thập kỷ." },
-        { q: "My father’s company ____ in 1912.", ans: "was established", note: "establish (v): thành lập. Dùng bị động quá khứ đơn 'was established' [cite: 3, 5]", trans: "Công ty của cha tôi được thành lập vào năm 1912." },
-        { q: "The ____ of the new hospital is a priority at this time.", ans: "establishment", note: "establishment (n): việc thành lập [cite: 3, 5]", trans: "Việc thành lập bệnh viện mới là ưu tiên hàng đầu." },
-        { q: "She studies as an ____ in America.", ans: "exchange student", note: "exchange student (n.phr): học sinh trao đổi ", trans: "Cô ấy là sinh viên trao đổi tại Mỹ." },
-        { q: "The COVID-19 pandemic has impacted seriously the ____ economy.", ans: "global", note: "global (adj): toàn cầu [cite: 3, 5]", trans: "Đại dịch ảnh hưởng nghiêm trọng đến kinh tế toàn cầu." },
-        { q: "The advantage of this system is its ____.", ans: "flexibility", note: "flexibility (n): sự linh hoạt [cite: 3, 5]", trans: "Ưu điểm của hệ thống này là sự linh hoạt." },
-        { q: "She’s ____ in French.", ans: "fluent", note: "fluent (adj): trôi chảy, lưu loát [cite: 3, 5]", trans: "Cô ấy nói tiếng Pháp rất lưu loát." },
-        { q: "____ your work before you hand it in.", ans: "Go over", note: "go over (phr. v): xem lại. Câu mệnh lệnh ", trans: "Hãy xem kỹ bài trước khi nộp." },
-        { q: "He ____ her accent perfectly.", ans: "imitated", note: "imitate (v): bắt chước. Ở đây dùng quá khứ đơn 'imitated' [cite: 3, 5]", trans: "Anh ta đã bắt chước giọng của cô ấy một cách hoàn hảo." },
-        { q: "Foreign language ____ are the best choice for students.", ans: "immersion schools", note: "immersion school (n): trường song ngữ. Dùng số nhiều vì động từ là 'are' ", trans: "Trường song ngữ là lựa chọn tốt nhất cho học sinh." },
-        { q: "The president vowed to continue deporting illegal ____.", ans: "immigrants", note: "immigrant (n): người nhập cư. Dùng số nhiều sau 'illegal' [cite: 3, 5]", trans: "Tổng thống tuyên bố tiếp tục trục xuất người nhập cư bất hợp pháp." },
-        { q: "I often ____ new words in the dictionary.", ans: "look up", note: "look up (phr. v): tra từ điển ", trans: "Tôi thường tra từ mới trong từ điển." },
-        { q: "The word ‘Kuching’ ____ ‘cat’ in Malay.", ans: "means", note: "mean (v): có nghĩa là. Chủ ngữ số ít thêm 's' ", trans: "Từ 'Kuching' có nghĩa là 'mèo' trong tiếng Mã Lai." },
-        { q: "My father works in a ____ company.", ans: "multinational", note: "multinational (adj): đa quốc gia ", trans: "Bố tôi làm việc ở công ty đa quốc gia." },
-        { q: "English is the ____ and the government must do its business in English.", ans: "official language", note: "official language (n): ngôn ngữ chính thức ", trans: "Tiếng Anh là ngôn ngữ chính thức." },
-        { q: "She ____ Vietnamese when she was visiting Viet Nam.", ans: "picked up", note: "pick up (phr. v): tiếp thu tự nhiên. Dùng quá khứ đơn 'picked up' ", trans: "Cô ấy đã học lỏm được tiếng Việt khi đi du lịch." },
-        { q: "My mom is reliable and ____.", ans: "punctual", note: "punctual (adj): đúng giờ [cite: 3, 5]", trans: "Mẹ tôi là người đáng tin và đúng giờ." },
-        { q: "The government ____ changes to the voting system.", ans: "proposed", note: "propose (v): đề xuất. Dùng quá khứ đơn 'proposed' ", trans: "Chính phủ đã đề xuất thay đổi hệ thống bầu cử." },
-        { q: "My Italian is a bit ____ these days.", ans: "rusty", note: "rusty (adj): bị mai một theo thời gian ", trans: "Tiếng Ý của tôi dạo này hơi bị 'rỉ sét' (mai một)." },
-        { q: "We aim to maintain high ____ of customer care.", ans: "standards", note: "standard (n): chuẩn mực. Sau 'high' dùng số nhiều ", trans: "Chúng tôi đặt mục tiêu duy trì các tiêu chuẩn chăm sóc khách hàng cao." },
-        { q: "He ____ the letter into English.", ans: "translated", note: "translate (v): dịch. Quá khứ đơn 'translated' ", trans: "Anh ấy đã dịch bức thư sang tiếng Anh." }
+    // Dữ liệu từ tài liệu 
+    const vocabData = [
+        { word: "accent", type: "(n)", mean: "giọng điệu", ex: "He's got a strong southern accent.", trans: "Anh ấy nói đặc giọng miền Nam.", note: "Chỉ cách phát âm đặc trưng của một vùng." },
+        { word: "bilingual", type: "(adj)", mean: "song ngữ", ex: "Some cities such as Fribourg are bilingual.", trans: "Một số thành phố sử dụng hai thứ tiếng.", note: "Sử dụng được hai ngôn ngữ." },
+        { word: "borrowed words", type: "(n)", mean: "từ mượn", ex: "Malay language has many borrowed words.", trans: "Tiếng Mã Lai có nhiều từ mượn.", note: "Dùng số nhiều sau 'many'." },
+        { word: "consists", type: "(v)", mean: "bao gồm", ex: "The team consists of four Europeans.", trans: "Đội tuyển gồm bốn người Châu Âu.", note: "Chia số ít 'consists' cho chủ ngữ 'The team'." },
+        { word: "copy", type: "(n)", mean: "bản sao", ex: "The thieves replaced the original with a copy.", trans: "Kẻ trộm thay bức tranh gốc bằng một bản sao.", note: "Danh từ chỉ vật mô phỏng." },
+        { word: "dialect", type: "(n)", mean: "phương ngữ", ex: "The poem is written in the northern dialect.", trans: "Bài thơ viết bằng phương ngữ miền Bắc.", note: "Tiếng địa phương." },
+        { word: "dominance", type: "(n)", mean: "thống trị", ex: "There has been U.S. military dominance in the region.", trans: "Quân đội Mỹ đã chiếm ưu thế thống trị khu vực.", note: "Sự chiếm ưu thế." },
+        { word: "was established", type: "(v)", mean: "được thành lập", ex: "My father’s company was established in 1912.", trans: "Công ty của cha tôi được thành lập năm 1912.", note: "Bị động quá khứ đơn." },
+        { word: "establishment", type: "(n)", mean: "việc thành lập", ex: "The establishment of the hospital is a priority.", trans: "Việc thành lập bệnh viện là ưu tiên hàng đầu.", note: "Danh từ của establish." },
+        { word: "exchange student", type: "(n)", mean: "học sinh trao đổi", ex: "She studies as an exchange student in America.", trans: "Cô ấy là sinh viên trao đổi tại Mỹ.", note: "Học sinh đi du học trao đổi." },
+        { word: "expanding circle", type: "(n)", mean: "vòng tròn mở rộng", ex: "People in the expanding circle speak English as a foreign language.", trans: "Người ở vòng tròn mở rộng nói tiếng Anh như ngoại ngữ.", note: "Các nước coi tiếng Anh là ngoại ngữ." },
+        { word: "global", type: "(adj)", mean: "toàn cầu", ex: "COVID-19 impacted the global economy.", trans: "Covid-19 ảnh hưởng kinh tế toàn cầu.", note: "Quy mô toàn thế giới." },
+        { word: "first language", type: "(n)", mean: "tiếng mẹ đẻ", ex: "Vietnamese is my first language.", trans: "Tiếng Việt là tiếng mẹ đẻ của tôi.", note: "Ngôn ngữ thứ nhất." },
+        { word: "flexibility", type: "(n)", mean: "sự linh hoạt", ex: "The advantage of this system is its flexibility.", trans: "Ưu điểm của hệ thống là sự linh hoạt.", note: "Tính linh động." },
+        { word: "fluent", type: "(adj)", mean: "lưu loát", ex: "She’s fluent in French.", trans: "Cô ấy nói tiếng Pháp lưu loát.", note: "Thành thạo ngôn ngữ." },
+        { word: "Go over", type: "(v)", mean: "ôn lại", ex: "Go over your work before you hand it in.", trans: "Xem lại bài trước khi nộp.", note: "Kiểm tra kỹ lại." },
+        { word: "imitated", type: "(v)", mean: "bắt chước", ex: "He imitated her accent perfectly.", trans: "Anh ta bắt chước giọng cô ấy hoàn hảo.", note: "Quá khứ đơn (V-ed)." },
+        { word: "immersion schools", type: "(n)", mean: "trường song ngữ", ex: "Immersion schools are the best choice.", trans: "Trường song ngữ là lựa chọn tốt nhất.", note: "Trường học chuyên sâu ngôn ngữ." },
+        { word: "immigrants", type: "(n)", mean: "người nhập cư", ex: "The president vowed to deport illegal immigrants.", trans: "Tổng thống tuyên bố trục xuất người nhập cư lậu.", note: "Danh từ số nhiều." },
+        { word: "inner circle", type: "(n)", mean: "vòng tròn bên trong", ex: "The inner circle consists of traditional English countries.", trans: "Vòng tròn bên trong gồm các nước nói tiếng Anh gốc.", note: "Anh, Mỹ, Úc..." },
+        { word: "look up", type: "(v)", mean: "tra từ", ex: "I often look up new words in the dictionary.", trans: "Tôi thường tra từ mới trong từ điển.", note: "Tra cứu thông tin." },
+        { word: "means", type: "(v)", mean: "có nghĩa là", ex: "The word ‘cat’ means ‘con mèo’.", trans: "Từ 'cat' có nghĩa là 'con mèo'.", note: "Chia số ít 'means'." },
+        { word: "mother tongue", type: "(n)", mean: "tiếng mẹ đẻ", ex: "My mother tongue is Vietnamese.", trans: "Tiếng mẹ đẻ của tôi là tiếng Việt.", note: "Ngôn ngữ học từ nhỏ." },
+        { word: "model", type: "(n)", mean: "mô hình", ex: "I used to build model aeroplanes.", trans: "Tôi từng lắp mô hình máy bay.", note: "Vật tượng trưng nhỏ." },
+        { word: "multinational", type: "(adj)", mean: "đa quốc gia", ex: "He works in a multinational company.", trans: "Bố tôi làm ở công ty đa quốc gia.", note: "Nhiều quốc gia." },
+        { word: "official", type: "(adj)", mean: "chính thức", ex: "The news is not yet official.", trans: "Thông tin vẫn chưa chính thức.", note: "Có tính pháp lý/công khai." },
+        { word: "official language", type: "(n)", mean: "ngôn ngữ chính thức", ex: "English is the official language here.", trans: "Tiếng Anh là ngôn ngữ chính thức ở đây.", note: "Dùng trong hành chính." },
+        { word: "outer circle", type: "(n)", mean: "vòng tròn bên ngoài", ex: "The outer circle denotes countries with colonial history.", trans: "Vòng tròn bên ngoài chỉ các nước từng là thuộc địa.", note: "Ấn Độ, Singapore..." },
+        { word: "picked up", type: "(v)", mean: "học lỏm", ex: "She picked up Vietnamese when visiting Viet Nam.", trans: "Cô ấy học lỏm tiếng Việt khi đi du lịch.", note: "Học tự nhiên qua trải nghiệm." },
+        { word: "punctual", type: "(adj)", mean: "đúng giờ", ex: "My mom is reliable and punctual.", trans: "Mẹ tôi đáng tin và đúng giờ.", note: "Luôn đúng hẹn." },
+        { word: "proposed", type: "(v)", mean: "đề xuất", ex: "The government proposed changes.", trans: "Chính phủ đề xuất các thay đổi.", note: "Quá khứ đơn (V-ed)." },
+        { word: "rusty", type: "(adj)", mean: "mai một", ex: "My Italian is a bit rusty these days.", trans: "Tiếng Ý của tôi dạo này hơi 'rỉ sét'.", note: "Kỹ năng bị giảm sút do ít dùng." },
+        { word: "second language", type: "(n)", mean: "ngôn ngữ thứ hai", ex: "Some countries use English as a second language.", trans: "Một số nước dùng tiếng Anh làm ngôn ngữ thứ hai.", note: "Dùng sau tiếng mẹ đẻ." },
+        { word: "simplicity", type: "(n)", mean: "sự đơn giản", ex: "The advantage of the plan is its simplicity.", trans: "Ưu điểm của kế hoạch là sự đơn giản.", note: "Tính đơn giản." },
+        { word: "standards", type: "(n)", mean: "tiêu chuẩn", ex: "We maintain high standards of care.", trans: "Chúng tôi duy trì tiêu chuẩn chăm sóc cao.", note: "Danh từ số nhiều." },
+        { word: "translated", type: "(v)", mean: "dịch", ex: "He translated the letter into English.", trans: "Anh ấy dịch bức thư sang tiếng Anh.", note: "Quá khứ đơn (V-ed)." },
+        { word: "variety", type: "(n)", mean: "đa dạng", ex: "He resigned for a variety of reasons.", trans: "Ông ấy từ chức vì nhiều lý do khác nhau.", note: "Cụm a variety of + N số nhiều." },
+        { word: "vocabulary", type: "(n)", mean: "từ vựng", ex: "Reading will increase your vocabulary.", trans: "Đọc sách giúp tăng vốn từ vựng.", note: "Hệ thống từ ngữ." }
     ];
 
-    let currentQuestions = [...vocab].sort(() => Math.random() - 0.5);
-    let wrongQueue = [];
-    let correctStreak = 0;
-    let totalDone = 0;
+    let questions = [...vocabData];
+    let failedQs = [];
+    let correctCount = 0;
+    let streakCount = 0;
     let timer;
-    let timeLeft = 30;
-    let currentItem;
+    let currentQ = null;
 
-    function loadQuestion() {
-        clearInterval(timer);
-        document.getElementById('explain-btn').style.display = 'none';
-        document.getElementById('explanation-box').style.display = 'none';
-        document.getElementById('next-btn').style.display = 'none';
-        document.getElementById('praise-msg').innerHTML = '';
+    function start() {
+        questions = questions.sort(() => Math.random() - 0.5);
+        loadQ();
+    }
+
+    function loadQ() {
+        reset();
         
-        // Logic lặp lại câu sai sau mỗi 5 câu đúng
-        if (correctStreak > 0 && correctStreak % 5 === 0 && wrongQueue.length > 0) {
-            currentItem = wrongQueue.shift();
+        // LOGIC LẶP LẠI: Nếu chuỗi đúng % 5 == 0 và có câu sai, lấy câu sai ra hỏi lại
+        if (streakCount > 0 && streakCount % 5 === 0 && failedQs.length > 0) {
+            currentQ = failedQs.shift();
+        } else if (questions.length > 0) {
+            currentQ = questions.pop();
+        } else if (failedQs.length > 0) {
+            currentQ = failedQs.shift();
         } else {
-            if (currentQuestions.length === 0) currentQuestions = [...vocab].sort(() => Math.random() - 0.5);
-            currentItem = currentQuestions.shift();
+            document.getElementById("question-text").innerText = "🎉 Tuyệt vời! Bạn đã hoàn thành 38 từ vựng!";
+            return;
         }
 
-        totalDone++;
-        document.getElementById('q-count').innerText = totalDone;
-        document.getElementById('question-text').innerText = currentItem.q.replace("____", "_______");
-
-        // Tạo 4 lựa chọn không trùng lặp
-        let options = [currentItem.ans];
-        while (options.length < 4) {
-            let rand = vocab[Math.floor(Math.random() * vocab.length)].ans;
-            if (!options.includes(rand)) options.push(rand);
+        document.getElementById("question-text").innerText = currentQ.ex.replace(new RegExp(currentQ.word, 'i'), "_______");
+        
+        let opts = [currentQ.word];
+        while(opts.length < 4) {
+            let r = vocabData[Math.floor(Math.random()*vocabData.length)].word;
+            if(!opts.includes(r)) opts.push(r);
         }
-        options.sort(() => Math.random() - 0.5);
+        opts.sort(() => Math.random() - 0.5);
 
-        const optContainer = document.getElementById('options');
-        optContainer.innerHTML = '';
-        options.forEach(o => {
-            const btn = document.createElement('button');
-            btn.className = 'option-btn';
-            btn.innerText = o;
-            btn.onclick = () => checkAns(o, btn);
-            optContainer.appendChild(btn);
+        opts.forEach(o => {
+            let b = document.createElement("button");
+            b.innerText = o; b.className = "option-btn";
+            b.onclick = () => select(b, o);
+            document.getElementById("options").appendChild(b);
         });
 
         startTimer();
     }
 
+    function reset() {
+        clearInterval(timer);
+        document.getElementById("time-bar").style.width = "100%";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("hai-msg").innerText = "";
+        document.getElementById("explain-btn").style.display = "none";
+        document.getElementById("explanation-box").style.display = "none";
+        document.getElementById("next-btn").style.display = "none";
+    }
+
     function startTimer() {
-        timeLeft = 30;
-        updateBar();
+        let t = 30;
         timer = setInterval(() => {
-            timeLeft -= 0.1;
-            if (timeLeft <= 0) {
-                clearInterval(timer);
-                timeOut();
-            }
-            updateBar();
+            t -= 0.1;
+            document.getElementById("time-bar").style.width = (t/30*100) + "%";
+            if(t <= 0) { clearInterval(timer); select(null, ""); }
         }, 100);
     }
 
-    function updateBar() {
-        document.getElementById('timer-bar').style.width = (timeLeft / 30 * 100) + "%";
-    }
-
-    function checkAns(selected, btn) {
+    function select(btn, val) {
         clearInterval(timer);
-        const btns = document.querySelectorAll('.option-btn');
-        btns.forEach(b => b.disabled = true);
-
-        const praise = document.getElementById('praise-msg');
-        if (selected === currentItem.ans) {
-            btn.classList.add('correct');
-            praise.innerHTML = `<p class="praise-text">🥰 Chị Hải khen! Bạn siêu quá!</p>`;
-            correctStreak++;
+        document.querySelectorAll(".option-btn").forEach(b => b.disabled = true);
+        
+        if(val === currentQ.word) {
+            btn.classList.add("correct");
+            correctCount++; streakCount++;
+            document.getElementById("hai-msg").innerText = "🥰 Chị Hải khen! Em giỏi quá trời!";
         } else {
-            btn.classList.add('wrong');
-            btns.forEach(b => { if(b.innerText === currentItem.ans) b.classList.add('correct'); });
-            praise.innerHTML = `<p class="praise-text">😢 Chị Hải bùn... Sai mất rồi!</p>`;
-            wrongQueue.push(currentItem);
-            correctStreak = 0;
+            if(btn) btn.classList.add("wrong");
+            document.querySelectorAll(".option-btn").forEach(b => {
+                if(b.innerText === currentQ.word) b.classList.add("correct");
+            });
+            failedQs.push(currentQ);
+            streakCount = 0;
+            document.getElementById("hai-msg").innerText = val === "" ? "⏰ Hết giờ rồi! Chị Hải bùn nhẹ..." : "😢 Chị Hải bùn... Sai mất tiêu rồi!";
         }
         
-        document.getElementById('streak-count').innerText = correctStreak;
-        document.getElementById('explain-btn').style.display = 'block';
-        document.getElementById('next-btn').style.display = 'inline-block';
+        document.getElementById("correct-score").innerText = correctCount;
+        document.getElementById("streak").innerText = streakCount;
+        document.getElementById("explain-btn").style.display = "block";
+        document.getElementById("next-btn").style.display = "block";
+        
+        document.getElementById("explain-btn").onclick = () => {
+            document.getElementById("explanation-box").innerHTML = `
+                <b>🌟 Từ vựng:</b> ${currentQ.word} ${currentQ.type}<br>
+                <b>📝 Nghĩa:</b> ${currentQ.mean}<br>
+                <b>💡 Giải thích:</b> ${currentQ.note}<br>
+                <b>🇻🇳 Dịch:</b> ${currentQ.trans}
+            `;
+            document.getElementById("explanation-box").style.display = "block";
+        };
     }
 
-    function timeOut() {
-        const praise = document.getElementById('praise-msg');
-        praise.innerHTML = `<p class="praise-text">⏰ Hết giờ rồi! Chị Hải bùn nhẹ...</p>`;
-        wrongQueue.push(currentItem);
-        correctStreak = 0;
-        document.querySelectorAll('.option-btn').forEach(b => {
-            b.disabled = true;
-            if(b.innerText === currentItem.ans) b.classList.add('correct');
-        });
-        document.getElementById('next-btn').style.display = 'inline-block';
-    }
-
-    function showExplanation() {
-        const box = document.getElementById('explanation-box');
-        box.innerHTML = `<strong>Giải thích:</strong> ${currentItem.note}<br><strong>Dịch câu:</strong> ${currentItem.trans}`;
-        box.style.display = 'block';
-    }
-
-    function nextQuestion() {
-        loadQuestion();
-    }
-
-    loadQuestion();
+    document.getElementById("next-btn").onclick = loadQ;
+    start();
 </script>
-
 </body>
 </html>
